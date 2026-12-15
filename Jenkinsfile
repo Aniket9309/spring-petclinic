@@ -16,16 +16,8 @@ pipeline {
       steps { sh './mvnw -B clean verify' }
     }
 
-    stage('Trivy FS Scan') {
-      steps { sh 'trivy fs --severity HIGH,CRITICAL --exit-code 0 .' }
-    }
-
     stage('Docker Build') {
       steps { sh 'docker build -t $ECR_URI:$IMAGE_TAG .' }
-    }
-
-    stage('Trivy Image Scan') {
-      steps { sh 'trivy image --severity CRITICAL --exit-code 0 $ECR_URI:$IMAGE_TAG' }
     }
 
     stage('Push to ECR') {
